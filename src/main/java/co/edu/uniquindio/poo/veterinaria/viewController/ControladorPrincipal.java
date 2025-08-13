@@ -1,0 +1,46 @@
+package co.edu.uniquindio.poo.veterinaria.viewController;
+
+import co.edu.uniquindio.poo.veterinaria.App.VeterinariaAplication;
+import co.edu.uniquindio.poo.veterinaria.model.Veterinaria;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.stage.Stage;
+import lombok.Getter;
+
+public class ControladorPrincipal {
+
+    private static ControladorPrincipal instancia;
+
+    @Getter
+    private Veterinaria veterinaria;
+
+    private ControladorPrincipal() {
+    }
+
+    public static ControladorPrincipal getInstancia() {
+        if (instancia == null) {
+            instancia = new ControladorPrincipal();
+        }
+        return instancia;
+    }
+
+    public void inicializarVeterinaria(Veterinaria veterinaria) {
+        this.veterinaria = veterinaria;
+    }
+
+    public void cerrarVentana(Node node) {
+        Stage stage = (Stage) node.getScene().getWindow();
+        stage.close();
+    }
+
+
+    public void crearAlerta(String mensaje, Alert.AlertType tipo) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle("Alerta");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+
+}
